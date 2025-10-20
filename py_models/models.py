@@ -1,19 +1,30 @@
 #
 #  Import LIBRARIES
-from pydantic import BaseModel  #  Import FILES
+from sqlmodel import Field, SQLModel
+
+# from pydantic import BaseModel
+
+#  Import FILES
 
 #
 #
 
 
-class ItemResponse(BaseModel):
+class Item(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
     name: str
     price: float
     is_offer: bool = False
 
 
-class Item(ItemResponse):
-    password: str = "Don't show this"
+# class ItemResponse(BaseModel):
+# name: str
+# price: float
+# is_offer: bool = False
+
+
+# class Item(ItemResponse):
+#     password: str = "Don't show this"
 
 
 # class Item(BaseModel):
